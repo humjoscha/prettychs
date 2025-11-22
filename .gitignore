@@ -22,3 +22,10 @@ certs/
 
 # Uploads
 uploads/
+
+# Ignore import folder
+import/
+
+# Ignore bulk data files
+*.csv
+*.xlsx
