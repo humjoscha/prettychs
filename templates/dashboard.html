@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Client & Ops Intelligence Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h2>Client & Ops Intelligence Dashboard</h2>
+
+    {% if view == 'promoters' %}
+    <h3>Promoter Referrals</h3>
+    <table>
+        <tr><th>Client</th><th>Message</th><th>Timestamp</th></tr>
+        {% for row in data %}
+        <tr>
+            <td>{{ row.full_name }}</td>
+            <td>{{ row.message }}</td>
+            <td>{{ row.timestamp }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% elif view == 'sla' %}
+    <h3>SLA Heatmap</h3>
+    <table>
+        <tr><th>Department</th><th>Avg Response (min)</th></tr>
+        {% for row in data %}
+        <tr>
+            <td>{{ row.department }}</td>
+            <td>{{ row.avg_response | round(1) }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% elif view == 'departments' %}
+    <h3>Department Performance</h3>
+    <table>
+        <tr><th>Department</th><th>Tasks</th><th>Avg Turnaround (min)</th><th>Completion Rate (%)</th></tr>
+        {% for row in data %}
+        <tr>
+            <td>{{ row.department }}</td>
+            <td>{{ row.task_volume }}</td>
+            <td>{{ row.avg_turnaround | round(1) }}</td>
+            <td>{{ row.completion_rate }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% endif %}
+
+    <button onclick="window.print()">Export to PDF</button>
+</body>
+</html>

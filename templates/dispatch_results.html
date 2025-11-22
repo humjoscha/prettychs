@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Dispatch Matches{% endblock %}
+{% block content %}
+
+<h2 class="center-heading">🚚 Vendor Matches</h2>
+
+<table class="vendor-table">
+  <thead>
+    <tr>
+      <th>Vendor ID</th>
+      <th>Service Type</th>
+      <th>State</th>
+      <th>County</th>
+      <th>Availability Score</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for vendor in vendors %}
+    <tr>
+      <td>{{ vendor.vendor_id }}</td>
+      <td>{{ vendor.service_type_id }}</td>
+      <td>{{ vendor.state }}</td>
+      <td>{{ vendor.county }}</td>
+      <td>{{ vendor.availability_score }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}

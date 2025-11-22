@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Renew Vendor Document</title>
+  <style>
+    .form-row {
+      margin-bottom: 15px;
+    }
+    label {
+      display: inline-block;
+      width: 200px;
+      font-weight: bold;
+    }
+    select, input[type="file"], button {
+      padding: 5px;
+      width: 300px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Renew Vendor Document</h2>
+  <form method="POST" enctype="multipart/form-data">
+    <!-- Vendor Selection -->
+    <div class="form-row">
+      <label for="vendor_id">Select Vendor:</label>
+      <select name="vendor_id" id="vendor_id" required>
+        {% for vendor in vendors %}
+          <option value="{{ vendor.id }}">{{ vendor.company_name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <!-- Document Type Dropdown -->
+    <div class="form-row">
+      <label for="document_type">Select Document to Renew:</label>
+      <select name="document_type" id="document_type" required>
+        <option value="">-- Select --</option>
+        <option value="coi">COI (Certificate of Insurance)</option>
+        <option value="business_license">Business License</option>
+        <option value="drivers_license">Driver’s License</option>
+      </select>
+    </div>
+
+    <!-- File Upload -->
+    <div class="form-row" id="document-upload-box" style="display: none;">
+      <label for="document_file">Upload Document:</label>
+      <input type="file" name="document_file" id="document_file" required>
+    </div>
+
+    <!-- Submit -->
+    <div class="form-row">
+      <button type="submit">Renew Document</button>
+    </div>
+  </form>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const docTypeSelect = document.getElementById("document_type");
+      const uploadBox = document.getElementById("document-upload-box");
+
+      if (docTypeSelect && uploadBox) {
+        docTypeSelect.addEventListener("change", function () {
+          uploadBox.style.display = this.value ? "block" : "none";
+        });
+      }
+    });
+  </script>
+</body>
+</html>

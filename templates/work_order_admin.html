@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block title %}Work Order Admin{% endblock %}
+{% block content %}
+
+<header class="form-header">
+  <h1>Work Order Admin</h1>
+  <p class="subheading">Create and manage service work orders for PrettyCHS</p>
+</header>
+
+<div class="form-container" style="margin-top: 20px;">
+  <form method="POST">
+
+    <!-- 🔹 Work Order ID Breakdown -->
+    <fieldset>
+      <legend class="section-heading">Work Order ID</legend>
+      <div class="prettychs-grid-2">
+        <div class="form-row"><label for="country_code">Country Code:</label><input type="text" name="country_code" id="country_code" value="US" readonly></div>
+        <div class="form-row"><label for="state_code">State Code:</label><input type="text" name="state_code" id="state_code" value="TN" readonly></div>
+        <div class="form-row"><label for="county_code">County Code:</label><input type="text" name="county_code" id="county_code" value="WIL" readonly></div>
+        <div class="form-row"><label for="vendor_initials">Vendor Initials:</label><input type="text" name="vendor_initials" id="vendor_initials" value="ABC" readonly></div>
+        <div class="form-row"><label for="unique_number">Unique Number:</label><input type="text" name="unique_number" id="unique_number" value="000001" readonly></div>
+      </div>
+    </fieldset>
+
+    <!-- 🛠️ Service Selection -->
+    <fieldset>
+      <legend class="section-heading">Service Selection</legend>
+      <h4>Select Services:</h4>
+      <div class="checkbox-grid">
+        {% for id, name in services %}
+        <div class="checkbox-row">
+          <input type="checkbox" name="service_type_id[]" value="{{ id }}" id="service_{{ loop.index }}">
+          <label for="service_{{ loop.index }}">{{ name }}</label>
+        </div>
+        {% endfor %}
+        <div class="checkbox-row">
+          <input type="checkbox" name="service_type_id[]" value="Other" id="otherCheckbox">
+          <label for="otherCheckbox">Other</label>
+        </div>
+      </div>
+
+      <!-- 🔹 Conditional Other Service Input -->
+      <div class="form-row" id="other-service-box" style="display:none; text-align: center;">
+        <label for="other_service_input" class="form-label d-block" style="font-weight: bold; margin-bottom: 6px;">
+          Enter Other service types:
+        </label>
+        <input type="text" name="other_service_input" id="other_service_input" placeholder="e.g., Appliance Repair" class="form-control text-center mx-auto" style="max-width: 320px;" />
+      </div>
+    </fieldset>
+
+	<!-- 🏢 Department + Floor Preview -->
+	<fieldset>
+	  <legend class="section-heading">Routing Preview</legend>
+	  <div class="prettychs-grid-2">
+		<div class="form-row"><label>Assigned Department:</label><input type="text" value="{{ department }}" readonly></div>
+		<div class="form-row"><label>Assigned Floor:</label><input type="text" value="{{ floor }}" readonly></div>
+		<div class="form-row"><label>Batch ID:</label><input type="text" value="{{ batch_id }}" readonly></div>
+	  </div>
+	</fieldset>
+
+    <!-- 💳 Billing Details -->
+    <fieldset>
+      <legend class="section-heading">Billing Details</legend>
+      <div class="prettychs-grid-2">
+        <div class="form-row"><label for="estimated_cost">Estimated Cost:</label><input type="number" name="estimated_cost" id="estimated_cost" placeholder="e.g., 250.00"></div>
+        <div class="form-row"><label for="payment_method">Payment Method:</label>
+          <select name="payment_method" id="payment_method">
+            <option value="">-- Select --</option>
+            <option value="Credit Card">Credit Card</option>
+            <option value="ACH">ACH</option>
+            <option value="Check">Check</option>
+            <option value="Cash">Cash</option>
+          </select>
+        </div>
+        <div class="form-row"><label for="billing_status">Billing Status:</label>
+          <select name="billing_status" id="billing_status">
+            <option value="">-- Select --</option>
+            <option value="Pending">Pending</option>
+            <option value="Paid">Paid</option>
+            <option value="Overdue">Overdue</option>
+          </select>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- ✅ Terms of Service -->
+    <div class="form-check d-flex align-items-center" style="margin-top: 16px;">
+      <input class="form-check-input me-2" type="checkbox" id="workOrderTOS" name="workOrderTOS" required>
+      <label class="form-check-label mb-0" for="workOrderTOS">
+        <strong>I confirm this work order is accurate and complies with PrettyCHS service standards.</strong>
+      </label>
+    </div>
+
+    <!-- ✅ Submit Button -->
+    <div class="form-row" style="text-align: center; margin-top: 24px;">
+      <button type="submit" class="btn btn-primary">Submit Work Order</button>
+    </div>
+
+  </form>
+</div>
+{% endblock %}
+
+<!-- 🧠 JavaScript Logic -->
+{% block scripts %}
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const otherCheckbox = document.getElementById("otherCheckbox");
+    const otherServiceBox = document.getElementById("other-service-box");
+
+    if (otherCheckbox && otherServiceBox) {
+      otherCheckbox.addEventListener("change", function () {
+        otherServiceBox.style.display = this.checked ? "block" : "none";
+      });
+    }
+  });
+</script>
+{% endblock %}

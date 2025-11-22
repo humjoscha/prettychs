@@ -1,0 +1,41 @@
+
+
+
+C:\Users\H_Cha\OneDrive\Desktop\LIFE\Personal\Humberto\Projects>python
+Python 3.10.0 (tags/v3.10.0:b494f59, Oct  4 2021, 19:00:18) [MSC v.1929 64 bit (AMD64)] on win32
+Type "help", "copyright", "credits" or "license" for more information.
+>>> from prettychs.app_factory import create_app
+>>>
+>>> app = create_app()
+>>> print(app.url_map)
+Map([<Rule '/static/<filename>' (HEAD, OPTIONS, GET) -> static>,
+ <Rule '/' (HEAD, OPTIONS, GET) -> home>,
+ <Rule '/vendor/register' (HEAD, OPTIONS, GET, POST) -> vendor.vendor_registration>,
+ <Rule '/vendor/preview' (HEAD, OPTIONS, GET) -> vendor.vendor_preview>,
+ <Rule '/vendor/dashboard' (HEAD, OPTIONS, GET) -> vendor.vendor_dashboard>,
+ <Rule '/vendor/summary' (HEAD, OPTIONS, GET) -> vendor.vendor_summary>,
+ <Rule '/vendor/renew' (HEAD, OPTIONS, GET, POST) -> vendor.renew_coi>,
+ <Rule '/vendor/archive' (HEAD, OPTIONS, GET) -> vendor.vendor_archive>,
+ <Rule '/vendor/staging' (HEAD, OPTIONS, GET) -> vendor.vendor_staging>,
+ <Rule '/client/register' (HEAD, OPTIONS, GET, POST) -> client.register_client>,
+ <Rule '/client/preview' (HEAD, OPTIONS, GET) -> client.client_preview>,
+ <Rule '/client/<client_id>/onboarding.pdf' (HEAD, OPTIONS, GET) -> client.generate_client_pdf>,
+ <Rule '/client/summary' (HEAD, OPTIONS, GET) -> client.client_summary>,
+ <Rule '/client/dashboard' (HEAD, OPTIONS, GET) -> client.client_dashboard>,
+ <Rule '/client/send_email' (OPTIONS, POST) -> client.send_email_to_client>,
+ <Rule '/client/' (HEAD, OPTIONS, GET) -> client.home>,
+ <Rule '/admin/dashboard' (HEAD, OPTIONS, GET) -> admin.admin_dashboard>,
+ <Rule '/admin/upload_coi' (OPTIONS, POST) -> admin.admin_upload_coi>,
+ <Rule '/admin/email_history' (HEAD, OPTIONS, GET) -> admin.email_history>,
+ <Rule '/admin/analytics' (HEAD, OPTIONS, GET) -> admin.analytics>,
+ <Rule '/admin/filter_payments' (HEAD, OPTIONS, GET, POST) -> admin.filter_payments>,
+ <Rule '/admin/document_expiration' (HEAD, OPTIONS, GET) -> admin.document_expiration>,
+ <Rule '/lookup/get_counties/<state_code>' (HEAD, OPTIONS, GET) -> lookup.get_counties>,
+ <Rule '/workorders/submit' (HEAD, OPTIONS, GET, POST) -> workorder.submit_work_order>,
+ <Rule '/workorders/view' (HEAD, OPTIONS, GET) -> workorder.view_work_orders>,
+ <Rule '/document/upload_coi' (OPTIONS, POST) -> document.upload_coi>,
+ <Rule '/document/check_coi_expiration' (HEAD, OPTIONS, GET) -> document.check_coi_expiration>,
+ <Rule '/document/send_coi_reminder' (OPTIONS, POST) -> document.send_coi_reminder>,
+ <Rule '/document/coi/<filename>' (HEAD, OPTIONS, GET) -> document.serve_coi>,
+ <Rule '/document/renewal' (HEAD, OPTIONS, GET, POST) -> document.document_renewal>,
+ <Rule '/document/view/<doc_type>/<vendor_id>' (HEAD, OPTIONS, GET) -> document.view_document>])

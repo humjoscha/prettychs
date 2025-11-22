@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Register | PrettyCHS</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="form-container">
+    <h2 class="center-heading">📝 Register for PrettyCHS</h2>
+
+    <form method="POST" class="form-block">
+      <label for="username">Username</label>
+      <input type="text" name="username" id="username" placeholder="Enter username" required>
+
+      <label for="email">Email</label>
+      <input type="email" name="email" id="email" placeholder="Enter email" required>
+
+      <label for="password">Password</label>
+      <input type="password" name="password" id="password" placeholder="Enter password" required>
+
+      <label for="role">Role</label>
+      <select name="role" id="role" class="form-select" required>
+        <option value="">Select Role</option>
+        <option value="admin">Admin</option>
+        <option value="vendor">Vendor</option>
+        <option value="client">Client</option>
+      </select>
+
+      <button type="submit" class="btn-primary">Register</button>
+    </form>
+
+    <p class="center-text">Already have an account? <a href="/login">Login here</a></p>
+  </div>
+</body>
+</html>

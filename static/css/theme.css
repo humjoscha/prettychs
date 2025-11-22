@@ -1,0 +1,51 @@
+/* 🎨 Color Palette */
+:root {
+  --color-primary: #007BFF;
+  --color-primary-hover: #0056b3;
+  --color-accent: #28a745;
+  --color-accent-hover: #218838;
+  --color-danger: #dc3545;
+  --color-warning: #ffc107;
+  --color-muted: #777;
+  --color-light: #f9f9f9;
+  --color-dark: #333;
+  --color-border: #ccc;
+  --color-bg-table: #fff;
+  --color-bg-header: #f2f2f2;
+}
+
+/* 🖋 Typography */
+:root {
+  --font-base: 'Segoe UI', Arial, sans-serif;
+  --font-size-base: 16px;
+  --font-size-sm: 14px;
+  --font-size-lg: 18px;
+  --font-weight-normal: 400;
+  --font-weight-bold: 600;
+}
+
+/* 📐 Spacing & Radius */
+:root {
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --padding-sm: 8px;
+  --padding-md: 12px;
+  --padding-lg: 18px;
+  --gap-sm: 10px;
+  --gap-md: 20px;
+  --gap-lg: 30px;
+}
+
+/* 🌫 Shadows */
+:root {
+  --shadow-sm: 0 0 10px rgba(0,0,0,0.1);
+  --shadow-md: 0 6px 18px rgba(0,0,0,0.06);
+}
+
+/* 📏 Widths */
+:root {
+  --max-width-form: 600px;
+  --max-width-table: 1000px;
+  --max-width-content: 1120px;
+}

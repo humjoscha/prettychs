@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Work Order Export</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 40px; }
+    .batch-block { margin-bottom: 40px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    th { background-color: #f2f2f2; width: 30%; }
+  </style>
+</head>
+<body>
+  <h2>PrettyCHS Work Order Export</h2>
+  {% for batch in batches %}
+    <div class="batch-block">
+      <h3>Batch Code: {{ batch.batch_code }}</h3>
+      <table>
+        <tr><th>Country Code</th><td>{{ batch.country_code }}</td></tr>
+        <tr><th>State Code</th><td>{{ batch.state_code }}</td></tr>
+        <tr><th>County Name</th><td>{{ batch.county_name }}</td></tr>
+        <tr><th>Vendor Initials</th><td>{{ batch.vendor_initials }}</td></tr>
+        <tr><th>Sequence Number</th><td>{{ batch.sequence_number }}</td></tr>
+      </table>
+    </div>
+    {% if not loop.last %}
+      <div style="page-break-after: always;"></div>
+    {% endif %}
+  {% endfor %}
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+    <title>COI Renewal History</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        padding: 40px;
+      }
+      .form {
+        background-color: #fff;
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        max-width: 800px;
+        margin: auto;
+      }
+      h1 {
+        text-align: center;
+        color: #333;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+      }
+      th, td {
+        border: 1px solid #ccc;
+        padding: 10px;
+        text-align: left;
+      }
+      tr:nth-child(even) {
+        background-color: #f9f9f9;
+      }
+    </style>
+</head>
+<body>
+  <div class="form">
+    <h1>COI Renewal History</h1>
+    <table>
+      <thead>
+        <tr>
+          <th>Vendor</th>
+          <th>Filename</th>
+          <th>Expiration</th>
+          <th>Renewed At</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for renewal in renewals %}
+        <tr>
+          <td>{{ renewal.vendor }}</td>
+          <td>{{ renewal.filename }}</td>
+          <td>{{ renewal.expiration }}</td>
+          <td>{{ renewal.renewed_at }}</td>
+          <td>{{ renewal.status }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+	
+	<div class="status-section">
+		<h2>Expired COIs</h2>
+		<ul>
+			{% for r in expired %}
+				<li class="expired">
+					<strong>{{ r.vendor }}</strong> — {{ r.coi_type }} expired on <strong>{{ r.expiration }}</strong>
+				</li>
+			{% endfor %}
+		</ul>
+
+		<h2>Active COIs</h2>
+		<ul>
+			{% for r in active %}
+				<li class="active">
+					<strong>{{ r.vendor }}</strong> — {{ r.coi_type }} expires on <strong>{{ r.expiration }}</strong>
+				</li>
+			{% endfor %}
+		</ul>
+	</div>
+	
+	<h2>Expired COIs</h2>
+	<ul>
+		{% for r in expired %}
+			<li>{{ r.vendor }} - {{ r.coi_type }} - Expired on {{ r.expiration }}</li>
+		{% endfor %}
+	</ul>
+
+	<h2>Active COIs</h2>
+	<ul>
+		{% for r in active %}
+			<li>{{ r.vendor }} - {{ r.coi_type }} - Expires on {{ r.expiration }}</li>
+		{% endfor %}
+	</ul>
+	
+  </div>
+</body>
+</html>

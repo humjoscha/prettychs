@@ -1,0 +1,3 @@
+2025-11-01 12:30:53,696 - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2025-11-01 12:30:53,696 - INFO - Added job "check_expiring_documents" to job store "default"
+2025-11-01 12:30:53,696 - INFO - Scheduler started

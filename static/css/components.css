@@ -1,0 +1,143 @@
+/* 🔷 Buttons */
+.btn {
+  display: inline-block;
+  padding: 12px 18px;
+  border-radius: var(--radius);
+  background-color: var(--color-primary);
+  color: #fff;
+  font-size: 16px;
+  border: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background-color: #0056b3;
+}
+
+.btn-export {
+  background-color: var(--color-accent);
+  width: auto;
+  display: block;
+  margin: 20px auto;
+}
+
+.btn-export:hover {
+  background-color: #218838;
+}
+
+/* 🔷 Badges */
+.badge.bg-warning {
+  background-color: var(--color-warning);
+  color: #333;
+}
+
+.badge.bg-danger {
+  background-color: var(--color-danger);
+  color: #fff;
+}
+
+/* 🔷 Status Tags */
+.status-active {
+  color: green;
+  font-weight: bold;
+}
+
+.status-warning {
+  color: orange;
+  font-weight: bold;
+}
+
+.status-restored {
+  color: blue;
+  font-weight: bold;
+}
+
+.status-deleted {
+  color: red;
+  font-weight: bold;
+}
+
+.expiring-soon {
+  color: red;
+  font-weight: bold;
+}
+
+/* 🔷 Tables */
+table,
+.vendor-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 30px;
+  background-color: #fff;
+}
+
+th,
+td {
+  padding: 10px;
+  border: 1px solid #ccc;
+  text-align: left;
+  vertical-align: middle;
+}
+
+thead {
+  background-color: #f2f2f2;
+}
+
+th {
+  font-weight: 600;
+  text-align: center;
+}
+
+td:first-child {
+  text-align: left;
+}
+
+.created-col {
+  min-width: 140px;
+}
+
+/* 🔷 Forms */
+form,
+.filter-form {
+  background-color: #fff;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: var(--shadow-sm);
+  max-width: 600px;
+  margin: auto;
+}
+
+form label,
+.filter-form label {
+  font-weight: bold;
+  display: block;
+  margin-top: 15px;
+}
+
+form input,
+form select,
+.filter-form input,
+.filter-form select {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+input[type="checkbox"] + label {
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--color-primary);
+}
+
+/* 🔷 Selects */
+select.form-select {
+  min-width: 160px;
+}
+
+/* 🔷 Conditional Blocks */
+.conditional-block {
+  display: none;
+  margin-top: 10px;
+}

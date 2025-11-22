@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registered Vendors</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="admin-body">
+
+    <h1 class="vendor-heading">
+        <i class="fas fa-users"></i> Vendor Directory
+    </h1>
+
+    <form class="filter-form" method="GET" action="/admin/vendors">
+        <label for="service_type_id">Filter by Service Type ID:</label>
+        <input type="number" name="service_type_id" placeholder="e.g. 2">
+
+        <label for="coi_only">COI Uploaded Only:</label>
+        <input type="checkbox" name="coi_only" value="1">
+
+        <label for="expiring_soon">Expiring COIs (Next 30 Days):</label>
+        <input type="checkbox" name="expiring_soon" value="1">
+
+        <input type="submit" value="Apply Filters">
+    </form>
+
+    <form class="export-form" method="GET" action="/admin/vendors/export">
+        <input type="hidden" name="service_type_id" value="{{ request.args.get('service_type_id', '') }}">
+        <input type="hidden" name="coi_only" value="{{ request.args.get('coi_only', '') }}">
+        <input type="hidden" name="expiring_soon" value="{{ request.args.get('expiring_soon', '') }}">
+        <button type="submit" class="btn-export">Download CSV</button>
+    </form>
+
+    <table class="vendor-table">
+        <tr>
+            <th>Company</th>
+            <th>Contact</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Service Type ID</th>
+            <th>COI Uploaded</th>
+            <th>Registered</th>
+            <th>COI File</th>
+            <th>COI Expiration</th>
+            <th>COI Status</th>
+            <th>License Status</th>
+            <th>Actions</th>
+        </tr>
+        {% for v in vendors %}
+        <tr>
+            <td>{{ v.company_name }}</td>
+            <td>{{ v.contact_name }}</td>
+            <td>{{ v.email }}</td>
+            <td>{{ v.phone }}</td>
+            <td>{{ v.service_type_id }}</td>
+            <td>{{ 'Yes' if v.coi_uploaded else 'No' }}</td>
+            <td>{{ v.created_at.strftime('%Y-%m-%d') if v.created_at else '' }}</td>
+            <td>
+                {% if v.COI_filename %}
+                    <a href="/coi_files/{{ v.COI_filename }}" target="_blank">View COI</a>
+                {% else %}
+                    No file
+                {% endif %}
+            </td>
+            <td>
+                {% if v.COI_expiration_date %}
+                    {{ v.COI_expiration_date.strftime('%Y-%m-%d') }}
+                    {% if v.COI_expiration_date <= soon %}
+                        <span class="expiring-soon">⚠ Expiring Soon</span>
+                    {% endif %}
+                {% else %}
+                    —
+                {% endif %}
+            </td>
+            <td>
+                {% if v.coi_status == 'A' %}
+                    <span class="status-active">Active</span>
+                {% elif v.coi_status == 'W' %}
+                    <span class="status-warning">Warning</span>
+                {% elif v.coi_status == 'R' %}
+                    <span class="status-restored">Restored</span>
+                {% elif v.coi_status == 'D' %}
+                    <span class="status-deleted">Deleted</span>
+                {% endif %}
+            </td>
+            <td>
+                {% if v.lic_status == 'A' %}
+                    <span class="status-active">Active</span>
+                {% elif v.lic_status == 'W' %}
+                    <span class="status-warning">Warning</span>
+                {% elif v.lic_status == 'R' %}
+                    <span class="status-restored">Restored</span>
+                {% elif v.lic_status == 'D' %}
+                    <span class="status-deleted">Deleted</span>
+                {% endif %}
+            </td>
+            <td>
+                {% if v.COI_expiration_date <= soon %}
+                    <span class="expiring-soon">⚠ Expiring Soon</span>
+                    <a href="/renew_coi/{{ v.id }}" class="renew-link">Renew COI</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>

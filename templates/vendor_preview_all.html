@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Vendor Preview Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    body { font-family: Arial, sans-serif; background: #f0f0f0; padding: 20px; }
+    .vendor-card { background: #fff; border-radius: 8px; padding: 20px; margin-bottom: 20px; box-shadow: 0 0 8px rgba(0,0,0,0.1); }
+    .vendor-card h3 { margin-top: 0; color: #333; }
+    .field { margin: 6px 0; }
+    .label { font-weight: bold; display: inline-block; width: 180px; color: #555; }
+    .value { color: #222; }
+    .export-btn {
+      padding: 6px 12px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 4px;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Vendor Preview Dashboard</h1>
+
+  <a href="/export_vendors_csv" class="export-btn">Download All Vendors CSV</a>
+
+  <form method="get" style="margin: 20px 0;">
+    <label for="service" aria-label="Service Type Filter">Service Type:</label>
+    <select name="service" id="service">
+      <option value="">All</option>
+      {% for st in service_types %}
+        <option value="{{ st.name }}" {% if request.args.get('service') == st.name %}selected{% endif %}>{{ st.name }}</option>
+      {% endfor %}
+    </select>
+
+    <label for="state" aria-label="State Filter">State:</label>
+    <select name="state" id="state">
+      <option value="">All</option>
+      {% for s in states %}
+        <option value="{{ s.name }}" {% if request.args.get('state') == s.name %}selected{% endif %}>{{ s.name }}</option>
+      {% endfor %}
+    </select>
+
+    <label for="coi" aria-label="COI Status Filter">COI Status:</label>
+    <select name="coi" id="coi">
+      <option value="">All</option>
+      <option value="yes" {% if request.args.get('coi') == 'yes' %}selected{% endif %}>Uploaded</option>
+      <option value="no" {% if request.args.get('coi') == 'no' %}selected{% endif %}>Missing</option>
+    </select>
+
+    <button type="submit" class="export-btn">Filter</button>
+  </form>
+
+  {% for vendor in vendors %}
+    <div class="vendor-card">
+      <h3>{{ vendor.company_name or 'Unnamed Vendor' }}</h3>
+      <div class="field"><span class="label">Contact Name:</span><span class="value">{{ vendor.contact_name or '—' }}</span></div>
+      <div class="field"><span class="label">Email:</span><span class="value">{{ vendor.email or '—' }}</span></div>
+      <div class="field"><span class="label">Phone:</span><span class="value">{{ vendor.phone or '—' }}</span></div>
+      <div class="field"><span class="label">Service Type:</span><span class="value">{{ vendor.service_type or '—' }}</span></div>
+      <div class="field"><span class="label">Batch ID:</span><span class="value">{{ vendor.batch_id or '—' }}</span></div>
+      <div class="field"><span class="label">License #:</span><span class="value">{{ vendor.license_number or '—' }}</span></div>
+      <div class="field"><span class="label">License Issued:</span><span class="value">{{ vendor.license_issue_date or '—' }}</span></div>
+      <div class="field"><span class="label">License Expires:</span><span class="value">{{ vendor.license_expiration_date or '—' }}</span></div>
+      <div class="field"><span class="label">Background Check Consent:</span><span class="value">{{ 'Yes' if vendor.background_check_consent else 'No' }}</span></div>
+      <div class="field"><span class="label">COI Uploaded:</span><span class="value">{{ 'Yes' if vendor.coi_uploaded else 'No' }}</span></div>
+      <div class="field"><span class="label">COI Expiration:</span><span class="value">{{ vendor.coi_expiration or '—' }}</span></div>
+      <div class="field"><span class="label">Status:</span><span class="value">{{ vendor.status or '—' }}</span></div>
+      <div class="field"><span class="label">Notes:</span><span class="value">{{ vendor.notes or '—' }}</span></div>
+    </div>
+  {% endfor %}
+</body>
+</html>

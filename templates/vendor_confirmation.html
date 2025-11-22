@@ -1,0 +1,14 @@
+<h2>✅ Vendor Registration Complete</h2>
+
+<p><strong>Vendor ID:</strong> {{ vendor.id }}</p>
+<p><strong>Full Name:</strong> {{ vendor.full_name }}</p>
+<p><strong>Temporary Batch ID:</strong> {{ vendor.temp_batch_id }}</p>
+
+{% if vendor.background_check_passed %}
+  <p><strong>Final Batch ID:</strong> {{ vendor.batch_id }}</p>
+{% else %}
+  <p><em>Final Batch ID will be assigned after background check.</em></p>
+{% endif %}
+
+<p>📎 Upload COI: <a href="https://prettychs.com/coi_upload">https://prettychs.com/coi_upload</a></p>
+<p>📞 Questions? Contact <a href="mailto:support@prettychs.com">support@prettychs.com</a></p>

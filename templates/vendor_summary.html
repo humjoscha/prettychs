@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Vendor Summary</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    body { font-family: Arial, sans-serif; background: #f9f9f9; padding: 20px; }
+    .summary-container { max-width: 800px; margin: auto; background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+    h2 { text-align: center; margin-bottom: 30px; color: #333; }
+    .field { margin-bottom: 12px; }
+    .label { font-weight: bold; display: inline-block; width: 220px; color: #555; }
+    .value { color: #222; }
+  </style>
+</head>
+<body>
+  <div class="summary-container">
+    <h2>{{ vendor.company_name }}</h2>
+    <div class="field"><span class="label">Contact Name:</span><span class="value">{{ vendor.contact_name }}</span></div>
+    <div class="field"><span class="label">Email:</span><span class="value">{{ vendor.email }}</span></div>
+    <div class="field"><span class="label">Phone:</span><span class="value">{{ vendor.phone }}</span></div>
+    <div class="field"><span class="label">Preferred Contact:</span><span class="value">{{ vendor.preferred_contact }}</span></div>
+    <div class="field"><span class="label">Service Type:</span><span class="value">{{ vendor.service_type }}</span></div>
+    <div class="field"><span class="label">Batch ID:</span><span class="value">{{ vendor.batch_id }}</span></div>
+    <div class="field"><span class="label">License #:</span><span class="value">{{ vendor.license_number }}</span></div>
+    <div class="field"><span class="label">License Issued:</span><span class="value">{{ vendor.license_issue_date }}</span></div>
+    <div class="field"><span class="label">License Expires:</span><span class="value">{{ vendor.license_expiration_date }}</span></div>
+    <div class="field"><span class="label">Issue State:</span><span class="value">{{ vendor.issue_state }}</span></div>
+    <div class="field"><span class="label">Background Check Consent:</span><span class="value">{{ 'Yes' if vendor.background_check_consent else 'No' }}</span></div>
+    <div class="field"><span class="label">Tax ID Type:</span><span class="value">{{ vendor.tax_id_type }}</span></div>
+    <div class="field"><span class="label">Tax ID Number:</span><span class="value">{{ vendor.tax_id_number }}</span></div>
+    <div class="field"><span class="label">Address:</span><span class="value">{{ vendor.street_address }}, {{ vendor.city }}, {{ vendor.state }} {{ vendor.zip_code }}</span></div>
+    <div class="field"><span class="label">COI Uploaded:</span><span class="value">{{ 'Yes' if vendor.coi_uploaded else 'No' }}</span></div>
+    <div class="field"><span class="label">COI Expiration:</span><span class="value">{{ vendor.coi_expiration }}</span></div>
+    <div class="field"><span class="label">Status:</span><span class="value">{{ vendor.status }}</span></div>
+    <div class="field"><span class="label">Notes:</span><span class="value">{{ vendor.notes or '—' }}</span></div>
+  </div>
+</body>
+</html>

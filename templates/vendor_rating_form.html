@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Rate Vendor{% endblock %}
+{% block content %}
+
+<h2 class="center-heading">⭐ Rate Vendor</h2>
+
+<form method="POST" action="/vendor/rate" class="form-block">
+  <label>Vendor ID:</label>
+  <input type="text" name="vendor_id" required>
+
+  <label>Rating (1–5):</label>
+  <input type="number" name="rating" min="1" max="5" required>
+
+  <label>Notes:</label>
+  <textarea name="notes" rows="4"></textarea>
+
+  <button type="submit" class="btn-primary">Submit Rating</button>
+</form>
+
+{% endblock %}

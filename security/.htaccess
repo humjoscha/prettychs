@@ -1,0 +1,12 @@
+RewriteEngine On
+
+# ✅ Force HTTPS and canonical domain
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} !^prettychs\.com$ [NC]
+RewriteRule ^ https://prettychs.com%{REQUEST_URI} [L,R=301]
+
+# ✅ Default index files
+DirectoryIndex index.html index.htm
+
+# ✅ Disable directory listing
+Options -Indexes

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}COI Compliance Audit{% endblock %}
+{% block content %}
+<h1>COI Compliance Audit</h1>
+<table class="vendor-table">
+  <thead>
+    <tr>
+      <th>Vendor ID</th>
+      <th>Company Name</th>
+      <th>COI Expiration</th>
+      <th>Status</th>
+      <th>Reminders Sent</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for v in vendors %}
+    <tr>
+      <td>{{ v.vendor_id }}</td>
+      <td>{{ v.company_name }}</td>
+      <td>{{ v.coi_expiration.strftime('%Y-%m-%d') if v.coi_expiration else 'N/A' }}</td>
+      <td>{{ v.coi_status }}</td>
+      <td>{{ v.reminders_sent }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

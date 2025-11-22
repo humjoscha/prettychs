@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Service Routing Matrix{% endblock %}
+{% block content %}
+<h1>Service Routing Matrix</h1>
+<table class="vendor-table">
+  <thead><tr><th>Service Type</th><th>Department</th><th>Floor</th></tr></thead>
+  <tbody>
+    {% for service, (dept, floor) in matrix.items() %}
+    <tr><td>{{ service }}</td><td>{{ dept }}</td><td>{{ floor }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

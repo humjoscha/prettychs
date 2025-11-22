@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Renew COI{% endblock %}
+{% block content %}
+
+<h2 class="center-heading">Renew COI for {{ vendor.company_name }}</h2>
+
+<div class="form-wrapper">
+  <form method="POST" enctype="multipart/form-data">
+    <label for="coi_type">COI Type:</label>
+    <select name="coi_type" id="coi_type" required>
+      <option value="WC">Workers' Compensation</option>
+      <option value="GL">General Liability</option>
+      <option value="AL">Auto Liability</option>
+      <option value="OL">Other Liability</option>
+    </select>
+
+    <label for="coi_file">Upload COI:</label>
+    <input type="file" name="coi_file" id="coi_file" accept=".pdf,.jpg,.jpeg,.png" required>
+
+    <label for="COI_expiration_date">Expiration Date:</label>
+    <input type="date" name="COI_expiration_date" id="COI_expiration_date" required>
+
+    <input type="hidden" name="vendor_name" value="{{ vendor.company_name }}">
+
+    <button type="submit">Renew</button>
+    <p class="form-note">Accepted formats: PDF, JPG, PNG. Max size: 5MB.</p>
+  </form>
+</div>
+
+{% endblock %}

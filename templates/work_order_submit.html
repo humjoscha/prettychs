@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block title %}Work Order Request{% endblock %}
+{% block content %}
+<div class="form-wrapper">
+  <h2 class="center-heading">Submit a Work Order</h2>
+  <form method="POST" action="/work_order/submit">
+
+    <!-- Client Dropdown -->
+    <div class="form-row">
+      <label for="client_id">Select Client:</label>
+      <select name="client_id" required>
+        <option value="">-- Select Client --</option>
+        {% for client in clients %}
+          <option value="{{ client.id }}">{{ client.full_name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <!-- Vendor Dropdown -->
+    <div class="form-row">
+      <label for="vendor_id">Select Verified Vendor:</label>
+      <select name="vendor_id" required>
+        <option value="">-- Select Vendor --</option>
+        {% for vendor in vendors %}
+          <option value="{{ vendor.id }}">{{ vendor.company_name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <!-- Service Type Dropdown -->
+    <div class="form-row">
+      <label for="service_type">Select Service Type:</label>
+      <select name="service_type" id="service_type_id" required>
+        <option value="">-- Select Service Type --</option>
+        {% for service in services %}
+          <option value="{{ service.id }}">{{ service.name }}</option>
+        {% endfor %}
+        <option value="other">Other</option>
+      </select>
+    </div>
+
+    <!-- Other Service Type Input -->
+    <div class="form-row" id="other_service_box" style="display: none;">
+      <label for="other_service">Enter Other Service Type:</label>
+      <input type="text" id="other_service" name="other_service" placeholder="e.g., Appliance Repair, Carpet Cleaning">
+    </div>
+
+    <!-- Billing Authorization -->
+    <div class="form-row checkbox-row">
+      <div class="checkbox-wrapper">
+        <input type="checkbox" id="billing_auth" name="billing_auth">
+        <label for="billing_auth" class="checkbox-label">
+          I authorize PrettyCHS to coordinate billing with selected vendor(s).
+        </label>
+      </div>
+    </div>
+
+    <!-- Submit Button -->
+    <div class="form-row" style="justify-content: center;">
+      <button type="submit" class="register-button">Submit Work Order</button>
+    </div>
+	
+	<!-- Batch ID (auto-filled) -->
+	<div class="form-row">
+	  <label for="batch_id">Batch ID:</label>
+      <input type="text" name="batch_id" id="batch_id" readonly value="{{ batch_id }}">
+	</div>
+
+	<!-- Client Code (auto-filled) -->
+	<div class="form-row">
+      <label for="client_code">Client Code:</label>
+      <input type="text" name="client_code" id="client_code" readonly value="{{ client_code }}">
+	</div>
+
+	<!-- Scheduled Date -->
+	<div class="form-row">
+      <label for="scheduled_date">Scheduled Date:</label>
+      <input type="datetime-local" name="scheduled_date" id="scheduled_date">
+	</div>
+
+	<!-- Notes -->
+	<div class="form-row">
+      <label for="notes">Special Instructions / Notes:</label>
+      <textarea name="notes" id="notes" rows="3"></textarea>
+	</div>
+  </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const dropdown = document.getElementById("service_type_id");
+    const otherBox = document.getElementById("other_service_box");
+
+    otherBox.style.display = "none";
+
+    dropdown.addEventListener("change", function () {
+      const selected = this.value.trim().toLowerCase();
+      otherBox.style.display = selected === "other" ? "block" : "none";
+    });
+  });
+</script>
+{% endblock %}

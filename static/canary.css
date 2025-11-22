@@ -1,0 +1,4 @@
+/* Canary: should be very obvious if applied */
+html,body{background:#f4f6f8 !important}
+.hero h1{font-size:28px !important}
+img{max-width:100% !important;height:auto !important}

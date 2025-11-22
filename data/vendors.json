@@ -1,0 +1,32 @@
+[
+  {
+    "vendor_id": "TEST123",
+    "company_name": "Test Vendor LLC",
+    "email": "testvendor@example.com",
+    "batch": "Batch A",
+    "coi_certificates": [
+      {
+        "type": "WC",
+        "expiration_date": "2025-12-31",
+        "file_path": "uploads/coi/TEST123_WC.pdf"
+      },
+      {
+        "type": "GL",
+        "expiration_date": "2026-01-15",
+        "file_path": "uploads/coi/TEST123_GL.pdf"
+      }
+    ],
+    "driver_license_file": "uploads/license_files/TEST123_DL.pdf",
+    "driver_license_expiration_date": "2025-11-15"
+  },
+  {
+    "vendor_id": "TEST456",
+    "company_name": "Expired Vendor LLC",
+    "driver_license_expiration_date": "2024-10-01"
+  },
+  {
+    "vendor_id": "TEST789",
+    "company_name": "Valid Vendor LLC",
+    "driver_license_expiration_date": "2026-01-01"
+  }
+]

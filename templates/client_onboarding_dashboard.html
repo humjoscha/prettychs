@@ -1,0 +1,17 @@
+<h1>Client Onboarding Dashboard</h1>
+<table>
+  <thead>
+    <tr><th>Client ID</th><th>Company</th><th>Registered</th><th>Service</th><th>Status</th></tr>
+  </thead>
+  <tbody>
+    {% for c in clients %}
+    <tr>
+      <td>{{ c.client_id }}</td>
+      <td>{{ c.company_name }}</td>
+      <td>{{ c.created_at.strftime('%Y-%m-%d') if c.created_at else '' }}</td>
+      <td>{{ c.preferred_service or '—' }}</td>
+      <td>{{ c.status }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>

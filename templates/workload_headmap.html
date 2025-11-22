@@ -1,0 +1,16 @@
+<h1>Department Workload Heatmap</h1>
+<table>
+  <thead>
+    <tr><th>Department</th>{% for day in heatmap.values()|first %}<th>{{ day }}</th>{% endfor %}</tr>
+  </thead>
+  <tbody>
+    {% for dept, days in heatmap.items() %}
+    <tr>
+      <td>{{ dept }}</td>
+      {% for count in days.values() %}
+      <td style="background-color: rgba(255,0,0,{{ count / 10 }}); color: white;">{{ count }}</td>
+      {% endfor %}
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>

@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Work Orders Admin{% endblock %}
+{% block content %}
+
+<header class="form-header">
+  <h1>Work Orders Admin</h1>
+  <p class="subheading">Browse, filter, and export service work orders</p>
+</header>
+
+<!-- 🔍 Filter Form -->
+<form method="GET" action="/work_orders_admin" class="form-container" style="margin-top: 20px;">
+  <div class=".form-row label">
+    <div class="form-row"><label for="client">Client:</label><input type="text" name="client" id="client" value="{{ request.args.get('client', '') }}"></div>
+    <div class="form-row"><label for="service_type">Service Type:</label><input type="text" name="service_type" id="service_type" value="{{ request.args.get('service_type', '') }}"></div>
+    <div class="form-row"><label for="status">Status:</label>
+      <select name="status" id="status">
+        <option value="">-- All --</option>
+        <option value="Pending" {% if request.args.get('status') == 'Pending' %}selected{% endif %}>Pending</option>
+        <option value="Completed" {% if request.args.get('status') == 'Completed' %}selected{% endif %}>Completed</option>
+        <option value="Cancelled" {% if request.args.get('status') == 'Cancelled' %}selected{% endif %}>Cancelled</option>
+      </select>
+    </div>
+    <div class="form-row"><label for="start_date">Start Date:</label><input type="date" name="start_date" id="start_date" value="{{ request.args.get('start_date', '') }}"></div>
+    <div class="form-row"><label for="end_date">End Date:</label><input type="date" name="end_date" id="end_date" value="{{ request.args.get('end_date', '') }}"></div>
+  </div>
+  <div class="form-row" style="text-align: center; margin-top: 16px;">
+    <button type="submit" class="btn btn-primary">Apply Filters</button>
+  </div>
+</form>
+
+<!-- 📤 Export Buttons -->
+<div style="margin-top: 24px; text-align: right;">
+  <a href="{{ url_for('export_work_orders_csv', client=request.args.get('client'), service_type=request.args.get('service_type'), status=request.args.get('status'), start_date=request.args.get('start_date'), end_date=request.args.get('end_date')) }}" class="btn btn-sm btn-secondary">Export CSV</a>
+
+  <a href="{{ url_for('export_work_orders_pdf', client=request.args.get('client'), service_type=request.args.get('service_type'), status=request.args.get('status'), start_date=request.args.get('start_date'), end_date=request.args.get('end_date')) }}" class="btn btn-sm btn-secondary">Export PDF</a>
+</div>
+
+<!-- 📋 Work Orders Table -->
+<div class="table-wrapper" style="margin-top: 24px;">
+  <table class="vendor-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Client</th>
+        <th>Service</th>
+        <th>Status</th>
+        <th>Date</th>
+        <th>Estimated Cost</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for order in work_orders %}
+      <tr class="{{ loop.index0 % 2 == 0 and 'row-even' or 'row-odd' }}">
+        <td>{{ order.id }}</td>
+        <td>{{ order.client_name }}</td>
+        <td>{{ order.service_type }}</td>
+        <td>{{ order.status }}</td>
+        <td>{{ order.work_order_date.strftime('%Y-%m-%d') }}</td>
+        <td>${{ "%.2f"|format(order.estimated_cost or 0) }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+// future enhancements go here
+</script>
+{% endblock %}

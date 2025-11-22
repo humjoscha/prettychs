@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}PrettyCHS — Under Construction{% endblock %}
+{% block content %}
+
+<div class="under-construction">
+  <img class="site-logo" src="/assets/img/branding/logo.png" alt="PrettyCHS Logo">
+
+  <h1 class="uc-heading">We're Under Construction</h1>
+
+  <p class="uc-message">
+    We're building a powerful platform for home service vendors and clients.<br>
+    Enter your email to get notified when we go live.
+  </p>
+
+  <form class="uc-form" action="mailto:your@email.com" method="post" enctype="text/plain">
+    <input type="email" name="email" placeholder="Enter your email..." required>
+    <button type="submit">Notify Me</button>
+  </form>
+</div>
+
+{% endblock %}

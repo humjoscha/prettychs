@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Client Registration Received{% endblock %}
+{% block content %}
+<div class="confirmation-wrapper">
+  <h2 class="center-heading">Client registration received!</h2>
+  <p class="confirmation-message">
+    Thanks for joining PrettyCHS. Your onboarding is underway and your Client ID has been assigned.
+  </p>
+  <p class="confirmation-message">
+    <strong>Your Client ID:</strong> {{ client_id }}
+  </p>
+  <p class="confirmation-message">
+    <strong>Your Client ID:</strong> {{ client_id }}
+  </p>
+  <p class="confirmation-message small-note">
+    This ID is used internally for service tracking and billing. You don’t need to memorize it — we’ve got it on file.
+  </p>
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Test Page{% endblock %}
+{% block content %}
+
+<h2 class="center-heading">Component Test Page</h2>
+
+<div class="form-wrapper">
+  <form method="POST" action="/test_submit">
+    <label for="test_input">Test Input:</label>
+    <input type="text" id="test_input" name="test_input" placeholder="Enter test value..." required>
+
+    <label for="test_select">Test Dropdown:</label>
+    <select id="test_select" name="test_select">
+      <option value="alpha">Alpha</option>
+      <option value="beta">Beta</option>
+      <option value="gamma">Gamma</option>
+    </select>
+
+    <label for="test_file">Upload File:</label>
+    <input type="file" id="test_file" name="test_file" accept=".pdf,.jpg,.png">
+
+    <label for="test_notes">Notes:</label>
+    <textarea id="test_notes" name="test_notes" rows="4" placeholder="Optional notes..."></textarea>
+
+    <button type="submit">Submit Test</button>
+  </form>
+</div>
+
+{% endblock %}

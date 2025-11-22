@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Terms of Service{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <h2 class="mb-4 text-primary">PrettyCHS Terms of Service</h2>
+  <p><strong>Effective Date:</strong> November 20, 2025</p>
+
+  <h3>1. Scope of Services</h3>
+  <p>PrettyCHS connects clients with verified vendors for home services. We facilitate registration, service tracking, and billing coordination.</p>
+
+  <h3>2. Client Responsibilities</h3>
+  <ul>
+    <li>Provide accurate contact and service information</li>
+    <li>Respond promptly to vendor communications</li>
+    <li>Respect vendor availability and cancellation policies</li>
+  </ul>
+
+  <h3>3. Billing and Payments</h3>
+  <p>All billing is handled through PrettyCHS. Clients agree to pay for services rendered and understand that disputes must be submitted within 7 days of service completion.</p>
+
+  <h3>4. Data Privacy</h3>
+  <p>Client information is stored securely and used only for service coordination. We do not sell or share personal data with third parties.</p>
+
+  <h3>5. Dispute Resolution</h3>
+  <p>In case of service disputes, PrettyCHS will mediate between client and vendor. Final decisions are binding unless escalated to legal arbitration.</p>
+
+  <h3>6. Contact</h3>
+  <p>For questions or concerns, email <a href="mailto:support@prettychs.com">support@prettychs.com</a>.</p>
+
+  <h3>7. Vendor Responsibilities</h3>
+  <p>Vendors must maintain valid licenses, insurance, and background checks. By registering, vendors agree to follow the <a href="{{ url_for('vendor_conduct') }}">Vendor Conduct Policy</a> and comply with all applicable laws.</p>
+
+  <h3>8. Intellectual Property</h3>
+  <p>All PrettyCHS branding, logos, and content are protected. Unauthorized use is prohibited.</p>
+
+  <h3>9. Liability</h3>
+  <p>PrettyCHS services are provided “as is.” We are not liable for indirect or consequential damages.</p>
+
+  <h3>10. Termination</h3>
+  <p>Accounts may be suspended or terminated for violations of these Terms or the Vendor Conduct Policy.</p>
+
+  <h3>11. Governing Law</h3>
+  <p>These Terms are governed by the laws of the United States. Disputes will be resolved through arbitration unless otherwise required by law.</p>
+
+  <h3>12. Changes</h3>
+  <p>We may update these Terms. Changes will be posted with the effective date noted above.</p>
+
+  <p class="text-muted mt-5">Last updated: November 20, 2025</p>
+</div>
+{% endblock %}

@@ -1,0 +1,317 @@
+<?php
+// Database credentials
+$host = 'mysql-prettybooking.prettychs.com';
+$dbname = 'prettybooking';
+$username = 'hchavez11';
+$password = 'Gemelas-1000';
+
+// Connect to MySQL
+$conn = new mysqli($host, $username, $password, $dbname);
+if ($conn->connect_error) {
+  die("Connection failed: " . $conn->connect_error);
+}
+
+// Fetch bookings
+$sql = "SELECT * FROM bookings ORDER BY appointment_date, appointment_time";
+$result = $conn->query($sql);
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PrettyCHS Admin Dashboard</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="admin-body">
+
+  <h2 class="center-heading">PrettyCHS Admin Dashboard</h2>
+
+  <h3>Batches</h3>
+  <div class="table-wrapper">
+    <table class="vendor-table">
+      <thead>
+        <tr>
+          <th>Batch ID</th>
+          <th>Client</th>
+          <th>Service</th>
+          <th>Date</th>
+          <th>Status</th>
+          <th>Gap</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for batch in batches %}
+        <tr class="{{ loop.index0 % 2 == 0 and 'row-even' or 'row-odd' }}">
+          <td>{{ batch.batch_id }}</td>
+          <td>{{ batch.client_name }}</td>
+          <td>{{ batch.service_type }}</td>
+          <td>{{ batch.work_order_date.strftime('%Y-%m-%d') }}</td>
+          <td>
+            {% if batch.billing_status == 'Underpaid' %}
+              <span style="color: red;">⚠️ Underpaid</span>
+            {% else %}
+              <span style="color: green;">✔ Balanced</span>
+            {% endif %}
+          </td>
+          <td>${{ "%.2f"|format(batch.billing_gap) }}</td>
+          <td>
+            {% if batch.billing_status == 'Underpaid' %}
+            <form method="POST" action="/send_billing_reminder">
+              <input type="hidden" name="batch_id" value="{{ batch.batch_id }}">
+              <button type="submit" class="btn btn-sm btn-warning">Send Reminder</button>
+            </form>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <h3>COI Reminders</h3>
+  <table class="vendor-table">
+    <thead>
+      <tr><th>Vendor ID</th><th>Status</th><th>Method</th><th>Notes</th><th>Timestamp</th></tr>
+    </thead>
+    <tbody>
+      {% for log in reminders %}
+      <tr>
+		<td>{{ log.vendor_id }}</td>
+		<td>{{ log.status }}</td>
+		<td>{{ log.method }}</td>
+		<td>{{ log.notes }}</td>
+		<td>{{ log.timestamp.strftime('%Y-%m-%d %H:%M') }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+<h3>COI Renewal Tracker</h3>
+<div class="table-wrapper">
+  <table class="vendor-table">
+    <thead>
+      <tr>
+        <th>Vendor ID</th>
+        <th>Company</th>
+        <th>Expiration Date</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for coi in coi_status %}
+      <tr class="{{ loop.index0 % 2 == 0 and 'row-even' or 'row-odd' }}">
+        <td>{{ coi.vendor_id }}</td>
+        <td>{{ coi.company_name }}</td>
+        <td>{{ coi.expiration_date.strftime('%Y-%m-%d') if coi.expiration_date else '—' }}</td>
+        <td>
+          {% if coi.status == 'Expired' %}
+            <span style="color: red;">⚠️ Expired</span>
+          {% elif coi.status == 'Missing' %}
+            <span style="color: orange;">❓ Missing</span>
+          {% else %}
+            <span style="color: green;">✔ Valid</span>
+          {% endif %}
+        </td>
+        <td>
+          {% if coi.status in ['Expired', 'Missing'] %}
+          <form method="POST" action="/send_coi_reminder">
+            <input type="hidden" name="vendor_id" value="{{ coi.vendor_id }}">
+            <button type="submit" class="btn btn-sm btn-warning">Send Reminder</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+  <h3>COI Reminder Log</h3>
+  <div class="table-wrapper">
+    <table class="vendor-table">
+      <thead>
+        <tr>
+		  <th>Vendor ID</th>
+          <th>Method</th>
+          <th>Status</th>
+          <th>Notes</th>
+          <th>Timestamp</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for reminder in reminders %}
+        <tr>
+          <td>{{ reminder.vendor_id }}</td>
+          <td>{{ reminder.method }}</td>
+          <td>{{ reminder.status }}</td>
+          <td>{{ reminder.notes }}</td>
+          <td>{{ reminder.timestamp.strftime('%Y-%m-%d %H:%M') }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Vendors</h3>
+  <div class="table-wrapper">
+    <table class="vendor-table">
+      <thead>
+        <tr>
+          <th>Temp Batch ID</th>
+          <th>Company</th>
+          <th>Service</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for vendor in vendors %}
+        <tr>
+          <td>{{ vendor.temp_batch_id }}</td>
+          <td>{{ vendor.company_name }}</td>
+          <td>{{ vendor.service_type_id }}</td>
+          <td>{{ vendor.created_at.strftime('%Y-%m-%d') if vendor.created_at else '' }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Clients</h3>
+  <div class="table-wrapper">
+    <table class="vendor-table">
+      <thead>
+        <tr>
+			<th>Client ID</th>
+			<th>Company</th>
+			<th>Type</th>
+			<th>Date</th>
+			<th>Export CSV</th>
+			<th>Export PDF</th>
+		</tr>
+      </thead>
+      <tbody>
+		{% for client in clients %}
+		<tr>
+			<td>{{ client.client_id }}</td>
+			<td>{{ client.company_name }}</td>
+			<td>{{ client.client_type }}</td>
+			<td>{{ client.created_at.strftime('%Y-%m-%d') if client.created_at else '' }}</td>
+			<td>
+			  <form action="/client/{{ client.client_id }}/payments.csv" method="GET">
+				<button type="submit" class="btn btn-sm btn-secondary">CSV</button>
+			  </form>
+			</td>
+			<td>
+			  <form action="/client/{{ client.client_id }}/payments.pdf" method="GET">
+				<button type="submit" class="btn btn-sm btn-secondary">PDF</button>
+			  </form>
+			</td>
+		</tr>
+		{% endfor %}
+      </tbody>
+	</table>
+  </div>
+
+<h3>Work Orders</h3>
+
+<!-- 🌐 Dashboard Navigation -->
+<div style="margin-bottom: 16px;">
+  <a href="{{ url_for('admin.admin_dashboard') }}" class="btn btn-primary">
+    📊 Client & Ops Dashboard
+  </a>
+</div>
+
+<!-- 🔍 Filter Controls -->
+<a href="{{ url_for('admin.admin_dashboard') }}" class="btn btn-primary">Client & Ops Dashboard</a>
+  <label for="vendor_filter">Vendor:</label>
+  <input type="text" name="vendor_filter" id="vendor_filter" placeholder="e.g., ABC" value="{{ request.args.get('vendor_filter', '') }}">
+
+  <label for="status_filter">Billing Status:</label>
+  <select name="status_filter" id="status_filter">
+    <option value="">All</option>
+    <option value="Pending" {% if request.args.get('status_filter') == 'Pending' %}selected{% endif %}>Pending</option>
+    <option value="Paid" {% if request.args.get('status_filter') == 'Paid' %}selected{% endif %}>Paid</option>
+    <option value="Overdue" {% if request.args.get('status_filter') == 'Overdue' %}selected{% endif %}>Overdue</option>
+  </select>
+
+  <label for="state_filter">State:</label>
+  <input type="text" name="state_filter" id="state_filter" placeholder="e.g., TN" value="{{ request.args.get('state_filter', '') }}">
+
+  <button type="submit" class="btn btn-secondary">Apply Filters</button>
+</form>
+
+<!-- 🌐 Dashboard Navigation -->
+<div style="margin-top: 16px;">
+  <a href="{{ url_for('admin.admin_dashboard') }}" class="btn btn-primary">Client & Ops Dashboard</a>
+</div>
+
+<!-- 📋 Work Orders Table -->
+<div class="table-wrapper">
+  <table class="vendor-table">
+    <thead>
+      <tr>
+        <th>Work Order ID</th>
+        <th>Vendor</th>
+        <th>Services</th>
+        <th>Cost</th>
+        <th>Status</th>
+        <th>Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for order in work_orders %}
+      <tr>
+        <td>{{ order.country_code }}-{{ order.state_code }}-{{ order.county_code }}-{{ order.vendor_initials }}-{{ order.unique_number }}</td>
+        <td>{{ order.vendor_initials }}</td>
+        <td>
+          {% if order.other_service_input %}
+            {{ order.other_service_input }}
+          {% else %}
+            {{ order.service_type_id }}
+          {% endif %}
+        </td>
+        <td>${{ "%.2f"|format(order.estimated_cost) }}</td>
+        <td>{{ order.billing_status }}</td>
+        <td>{{ order.submitted_at.strftime('%Y-%m-%d') }}</td>
+      </tr>
+      {% endfor %}
+
+<script>
+function exportTableToCSV(filename) {
+  const rows = document.querySelectorAll(".vendor-table tr");
+  let csv = [];
+
+  for (let row of rows) {
+    let cols = row.querySelectorAll("td, th");
+    let rowData = [];
+    for (let col of cols) {
+      let text = col.innerText.replace(/"/g, '""');
+      rowData.push(`"${text}"`);
+    }
+    csv.push(rowData.join(","));
+  }
+
+  const csvBlob = new Blob([csv.join("\n")], { type: "text/csv" });
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(csvBlob);
+  link.download = filename;
+  link.click();
+}
+</script>
+
+    </tbody>
+  </table>
+</div>
+
+<!-- 📤 Export Work Orders -->
+<div style="margin-top: 12px;">
+  <button onclick="exportTableToCSV('work_orders_export.csv')" class="btn btn-primary">
+    Download Work Orders CSV
+  </button>
+</div>
+
+</body>
+</html>

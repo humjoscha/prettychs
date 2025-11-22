@@ -1,0 +1,53 @@
+[
+  {
+    "vendor_id": "VND001",
+    "company_name": "Pretty Carpet, LLC",
+    "contact_name": "Humberto Chavez",
+    "email": "contact@prettycarpetllc.com",
+    "phone": "123-456-7890",
+    "service_type_id": "GL01",
+    "service_regions": "TN and KY",
+    "assistance_opt_in": false,
+    "preferred_contact_method": "email",
+    "tax_id": "043-123456",
+    "business_license_number": "Lic_TN9997",
+    "license_expiration_date": "2025-04-15",
+    "license_file": "Pretty_Carpet,_LLC_License_20251028_104320_Screenshot_2024-08-28_144624.png",
+    "submission_type": "enhancement",
+    "opt_in_assistance": "yes",
+    "coi_certificates": [
+      {
+        "type": "WC",
+        "filename": "Pretty_Carpet,_LLC_WC_COI_20251027_124837_Hartford_-_Workers_Compensation_Certificate.pdf",
+        "expiration_date": "2024-04-19"
+      },
+      {
+        "type": "GL",
+        "filename": "Pretty_Carpet,_LLC_GL_COI_20251027_124837_Hartford_-_General_Liability_Certificate.pdf",
+        "expiration_date": "2025-02-11"
+      },
+      {
+        "type": "AL",
+        "filename": "Pretty_Carpet,_LLC_AL_COI_20251027_124837_Allstate_-_Auto_Commecial_Liability.pdf",
+        "expiration_date": "2026-03-12"
+      }
+    ],
+    "coi_history": [
+      {
+        "type": "WC",
+        "filename": "Pretty_Carpet,_LLC_WC_COI_20251027_122423_Hartford_-_Workers_Compensation_Certificate.pdf",
+        "expiration_date": "2024-04-19"
+      },
+      {
+        "type": "GL",
+        "filename": "Pretty_Carpet,_LLC_GL_COI_20251027_122423_Hartford_-_General_Liability_Certificate.pdf",
+        "expiration_date": "2025-02-11"
+      },
+      {
+        "type": "AL",
+        "filename": "Pretty_Carpet,_LLC_AL_COI_20251027_122423_Allstate_-_Auto_Commecial_Liability.pdf",
+        "expiration_date": "2026-03-12"
+      }
+    ]
+  }
+]

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Submit Client Payment{% endblock %}
+{% block content %}
+
+<h2 class="center-heading">Submit Client Payment</h2>
+
+<div class="form-wrapper">
+  <form action="/submit_payment" method="POST">
+    <label for="client_id">Client ID:</label>
+    <input type="text" name="client_id" id="client_id" required>
+
+    <label for="work_order_id">Work Order ID:</label>
+    <input type="text" name="work_order_id" id="work_order_id" required>
+
+    <label for="payment_date">Payment Date:</label>
+    <input type="date" name="payment_date" id="payment_date" required>
+
+    <label for="amount">Amount:</label>
+    <input type="number" step="0.01" name="amount" id="amount" required>
+
+    <label for="method">Method:</label>
+    <select name="method" id="method" onchange="toggleOtherMethod()">
+      <option value="ACH">ACH</option>
+      <option value="Credit Card">Credit Card</option>
+      <option value="Check">Check</option>
+      <option value="Other">Other</option>
+    </select>
+
+    <div id="other-method-container" class="conditional-block">
+      <label for="other_method">Specify Other Method:</label>
+      <input type="text" name="other_method" id="other_method" placeholder="e.g. Wire Transfer, Zelle">
+    </div>
+
+    <label for="status">Status:</label>
+    <select name="status" id="status">
+      <option value="Paid">Paid</option>
+      <option value="Partial">Partial</option>
+      <option value="Pending">Pending</option>
+    </select>
+
+    <label for="notes">Notes:</label>
+    <textarea name="notes" id="notes" rows="4" placeholder="Optional notes or comments..."></textarea>
+
+    <button type="submit">Submit Payment</button>
+  </form>
+</div>
+
+<script>
+  function toggleOtherMethod() {
+    const methodSelect = document.getElementById('method');
+    const otherContainer = document.getElementById('other-method-container');
+    const otherInput = document.getElementById('other_method');
+    if (methodSelect.value === 'Other') {
+      otherContainer.style.display = 'block';
+    } else {
+      otherContainer.style.display = 'none';
+      otherInput.value = '';
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", toggleOtherMethod);
+</script>
+
+{% endblock %}

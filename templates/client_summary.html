@@ -1,0 +1,67 @@
+<!-- templates/client_summary.html -->
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Client Summary</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 40px; background: #f9f9f9; }
+    h2 { margin-bottom: 10px; }
+    .metadata { margin-bottom: 20px; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 0 5px rgba(0,0,0,0.1); }
+    .metadata p { margin: 6px 0; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; background: #fff; border-radius: 6px; overflow: hidden; box-shadow: 0 0 5px rgba(0,0,0,0.1); }
+    th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+    th { background-color: #f2f2f2; }
+    .download-btn, .export-btn {
+      padding: 6px 12px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 4px;
+      text-decoration: none;
+    }
+    .export-btn { margin-bottom: 20px; display: inline-block; }
+    @media print {
+      .download-btn, .export-btn { display: none; }
+      body { padding: 0; background: white; }
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Welcome, {{ client.name }}</h2>
+
+  <div class="metadata">
+    <p><strong>Client ID:</strong> {{ client.client_code }}</p>
+    <p><strong>Email:</strong> {{ client.email }}</p>
+    <p><strong>Phone:</strong> {{ client.phone }}</p>
+    <p><strong>Address:</strong> {{ client.address }}, {{ client.city }}, {{ client.state }} {{ client.zip_code }}</p>
+    <p><strong>Onboarding Checklist:</strong> {{ client.checklist_status or 'Incomplete' }}</p>
+  </div>
+
+  <a href="/client/export_csv/{{ client.id }}" class="export-btn">Export CSV</a>
+
+  <table>
+    <tr>
+      <th>Batch Code</th>
+      <th>Service Type</th>
+      <th>Renewal Due</th>
+      <th>Download PDF</th>
+    </tr>
+    {% for batch in batches %}
+    <tr>
+      <td>{{ batch.batch_code }}</td>
+      <td>{{ batch.service_type }}</td>
+      <td>{{ batch.renewal_due }}</td>
+      <td>
+        <form method="POST" action="/client/download_pdf">
+          <input type="hidden" name="batch_id" value="{{ batch.id }}">
+          <button class="download-btn">Download</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+
+</body>
+</html>

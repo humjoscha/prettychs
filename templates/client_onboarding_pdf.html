@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Client Onboarding Summary</title>
+  <style>
+    body { font-family: Arial, sans-serif; font-size: 14px; }
+    h1 { text-align: center; }
+    .section { margin-bottom: 20px; }
+    .label { font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Client Onboarding Summary</h1>
+  <div class="section">
+    <p><span class="label">Client ID:</span> {{ client.client_id }}</p>
+    <p><span class="label">Client Code:</span> {{ client.client_code }}</p>
+    <p><span class="label">Company Name:</span> {{ client.company_name }}</p>
+    <p><span class="label">Contact:</span> {{ client.full_name }} ({{ client.email }})</p>
+    <p><span class="label">Phone:</span> {{ client.phone }}</p>
+    <p><span class="label">Address:</span> {{ client.client_address }}, {{ client.state }} {{ client.zip_code }}</p>
+    <p><span class="label">Preferred Service:</span> {{ client.preferred_service }}</p>
+    <p><span class="label">Registered:</span> {{ client.created_at.strftime('%Y-%m-%d') if client.created_at else '' }}</p>
+  </div>
+</body>
+</html>

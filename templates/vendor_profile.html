@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Vendor Profile</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <h1>Welcome, {{ vendor.company_name }}</h1>
+
+  {% if vendor.background_check_passed %}
+    <p><strong>Batch ID:</strong> {{ vendor.final_batch_code or vendor.batch_code }}</p>
+    <span class="badge bg-success">Verified</span>
+  {% else %}
+    <p><em>Batch ID will be assigned after background check approval.</em></p>
+    <span class="badge bg-warning">Pending Background Check</span>
+  {% endif %}
+
+  <p><strong>Service Type:</strong> {{ vendor.service_type }}</p>
+  <p><strong>COI Status:</strong> {{ 'Uploaded' if vendor.coi_file else 'Missing' }}</p>
+
+  <!-- Optional: Add edit/update buttons -->
+  <a href="/vendor/edit/{{ vendor.id }}">Edit Profile</a>
+</body>
+</html>

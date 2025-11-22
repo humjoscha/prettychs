@@ -1,0 +1,131 @@
+/* 🔷 Print Reset */
+@media print {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    background: #fff !important;
+    color: #000;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 12pt;
+    line-height: 1.4;
+    margin: 0;
+    padding: 0;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  a {
+    color: #000;
+    text-decoration: none;
+  }
+
+  /* 🔷 Layout Cleanup */
+  header,
+  nav,
+  footer,
+  .nav-toggle,
+  .btn,
+  .btn-export,
+  .flash-messages,
+  .form-note,
+  .table-wrapper + .muted-message {
+    display: none !important;
+  }
+
+  .container,
+  .table-wrapper,
+  .form-wrapper {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* 🔷 Tables */
+  table,
+  .vendor-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid #000;
+    font-size: 11pt;
+  }
+
+  th,
+  td {
+    border: 1px solid #000;
+    padding: 6px;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  thead {
+    background-color: #eee !important;
+    font-weight: bold;
+  }
+
+  /* 🔷 Headings */
+  h1, h2, h3 {
+    color: #000;
+    margin: 20px 0 10px;
+    font-size: 16pt;
+    text-align: left;
+  }
+
+  .section-subheading {
+    font-size: 14pt;
+    margin-top: 30px;
+  }
+
+  /* 🔷 Lists */
+  ul, ol {
+    margin: 0 0 10px 20px;
+    padding: 0;
+  }
+
+  .coi-list {
+    padding-left: 20px;
+    font-size: 11pt;
+  }
+
+  /* 🔷 Status Tags */
+  .status-active,
+  .status-warning,
+  .status-restored,
+  .status-deleted,
+  .expiring-soon {
+    font-weight: bold;
+    color: #000 !important;
+  }
+
+  /* 🔷 Page Breaks */
+  .page-break {
+    page-break-before: always;
+  }
+
+  /* 🔷 Email Preview */
+  .email-preview {
+    white-space: pre-wrap;
+    font-size: 10pt;
+    color: #000;
+  }
+
+  /* 🔷 Hide Interactive Elements */
+  input,
+  select,
+  textarea,
+  button {
+    display: none !important;
+  }
+
+  /* 🔷 Confirmation Wrapper */
+  .confirmation-wrapper {
+    box-shadow: none;
+    border: 1px solid #000;
+    padding: 20px;
+    margin: 20px auto;
+  }
+}

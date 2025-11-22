@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Report Results{% endblock %}
+{% block content %}
+
+<h2 class="center-heading">📄 {{ report_type|capitalize }} Report</h2>
+
+<table class="vendor-table">
+  <thead>
+    <tr>
+      {% for key in data[0].keys() %}
+        <th>{{ key|capitalize }}</th>
+      {% endfor %}
+    </tr>
+  </thead>
+  <tbody>
+    {% for row in data %}
+    <tr>
+      {% for value in row.values() %}
+        <td>{{ value }}</td>
+      {% endfor %}
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}

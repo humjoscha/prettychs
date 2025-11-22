@@ -1,0 +1,15 @@
+<h1>Vendor Compliance Flags</h1>
+<table>
+  <thead><tr><th>Vendor ID</th><th>Company</th><th>COI Expiration</th><th>Department</th><th>Flag</th></tr></thead>
+  <tbody>
+    {% for v in vendors %}
+    <tr>
+      <td>{{ v.vendor_id }}</td>
+      <td>{{ v.company_name }}</td>
+      <td>{{ v.coi_expiration.strftime('%Y-%m-%d') if v.coi_expiration else '—' }}</td>
+      <td>{{ v.department or '—' }}</td>
+      <td>{{ v.flag }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>

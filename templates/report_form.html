@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Generate Report{% endblock %}
+{% block content %}
+
+<h2 class="center-heading">📊 Generate Report</h2>
+
+<form method="POST" class="form-block">
+  <label>Start Date:</label>
+  <input type="date" name="start_date" required>
+
+  <label>End Date:</label>
+  <input type="date" name="end_date" required>
+
+  <label>Report Type:</label>
+  <select name="report_type" required>
+    <option value="batches">Batches</option>
+    <option value="payments">Payments</option>
+    <option value="coi">COI Renewals</option>
+  </select>
+
+  <button type="submit" class="btn-primary">Generate</button>
+</form>
+
+{% endblock %}

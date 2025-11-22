@@ -1,0 +1,18 @@
+<h1>{{ vendor.company_name }} Dashboard</h1>
+<p>COI Expiration: {{ vendor.coi_expiration or '—' }}</p>
+<p>Average Rating: {{ rating_avg or '—' }}</p>
+<ul>
+  {% for flag in flags %}
+  <li style="color: red;">⚠️ {{ flag }}</li>
+  {% endfor %}
+</ul>
+<h2>Recent Work Orders</h2>
+<table>
+  <thead><tr><th>ID</th><th>Service</th><th>Status</th><th>Date</th></tr></thead>
+  <tbody>
+    {% for w in work_orders %}
+    <tr><td>{{ w.work_order_id }}</td><td>{{ w.service_type }}</td><td>{{ w.status }}</td><td>{{ w.work_order_date.strftime('%Y-%m-%d') }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+<a href="{{ url_for('upload_coi', vendor_id=vendor.vendor_id) }}">Upload COI</a>

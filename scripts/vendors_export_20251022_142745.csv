@@ -1,0 +1,3 @@
+Company Name,Email,Phone,Service Type ID,COI Uploaded,COI Filename,COI Expiration Date,Registered,Business License,Service Regions,Preferred Contact,COI Status,License Status
+TestCo,Humberto Test,test@prettychs.com,615-555-1234,Yes,1,2025-10-24,1,2025-10-21 00:00:00,TEST123,Nashville,email,TestCo_COI_20251021175222.pdf
+Test-Company,Test-Contact,Test-email@test.com,123-456-7890,Yes,1,2025-10-22,1,2025-10-20 00:00:00,456789,11101,email,

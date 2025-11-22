@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>📤 Export Log Viewer</h2>
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Filename</th>
+            <th>Timestamp</th>
+            <th>Export Type</th>
+            <th>Download</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for log in logs %}
+        <tr>
+            <td>{{ log.filename }}</td>
+            <td>{{ log.timestamp.strftime('%Y-%m-%d %H:%M') }}</td>
+            <td>{{ log.export_type }}</td>
+            <td>
+                <a href="{{ url_for('static', filename='exports/' + log.filename) }}" download>
+                    ⬇️ Download
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

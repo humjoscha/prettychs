@@ -1,0 +1,82 @@
+/* 🔹 Row Striping */
+.row-even {
+  background-color: #ffffff;
+}
+
+.row-odd {
+  background-color: #f9f9f9;
+}
+
+/* 🔹 Text Alignment */
+.text-center {
+  text-align: center;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.text-muted {
+  color: var(--color-muted);
+}
+
+/* 🔹 Typography Helpers */
+.muted-message {
+  color: var(--color-muted);
+  font-style: italic;
+  margin-top: 20px;
+  text-align: center;
+}
+
+.email-preview {
+  white-space: pre-wrap;
+  font-size: 12px;
+  color: #333;
+}
+
+.download-link {
+  font-size: 12px;
+}
+
+/* 🔹 Layout Helpers */
+.table-wrapper {
+  max-width: 1000px;
+  margin: 40px auto;
+}
+
+.form-wrapper {
+  max-width: 600px;
+  margin: auto;
+}
+
+.clear-link {
+  margin-left: 10px;
+  font-size: 14px;
+  color: var(--color-primary);
+}
+
+.clear-link:hover {
+  color: #0056b3;
+}
+
+/* 🔹 Lists */
+.coi-list {
+  padding-left: 16px;
+  margin: 0;
+}
+
+.flash-messages {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 20px;
+}
+
+.flash-success {
+  color: green;
+  font-weight: bold;
+}
+
+.flash-error {
+  color: red;
+  font-weight: bold;
+}

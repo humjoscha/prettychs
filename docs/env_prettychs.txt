@@ -1,0 +1,4 @@
+DB_HOST=ldb3003-vip.lsh.tampa.hostway
+DB_NAME=prettychs
+DB_USER=prettychs_web
+DB_PASSWORD=S1mpL3@webAccess

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Analytics Dashboard{% endblock %}
+{% block content %}
+
+<h2 class="center-heading">📈 Analytics Dashboard</h2>
+
+<h3>Service Demand</h3>
+<ul>
+  {% for item in service_counts %}
+    <li>{{ item.service_type }}: {{ item.count }}</li>
+  {% endfor %}
+</ul>
+
+<h3>Monthly Payments</h3>
+<ul>
+  {% for item in monthly_payments %}
+    <li>{{ item.month }}: ${{ "%.2f"|format(item.total) }}</li>
+  {% endfor %}
+</ul>
+
+<h3>COI Compliance</h3>
+<p>Total Vendors: {{ coi_compliance.total }}</p>
+<p>Compliant Vendors: {{ coi_compliance.compliant }}</p>
+
+{% endblock %}

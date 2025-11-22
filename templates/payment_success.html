@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Payment Confirmation{% endblock %}
+{% block content %}
+
+<h2 class="center-heading">✅ Payment Recorded</h2>
+
+<div class="confirmation-box">
+  <p><strong>Client ID:</strong> {{ client_id }}</p>
+  <p><strong>Amount:</strong> ${{ "%.2f"|format(amount) }}</p>
+  <p><strong>Method:</strong> {{ method }}</p>
+  <p><strong>Date:</strong> {{ payment_date.strftime('%Y-%m-%d') }}</p>
+</div>
+
+<a href="/client/payment" class="btn-primary">Submit Another Payment</a>
+<a href="/admin/dashboard" class="btn-secondary">Go to Dashboard</a>
+
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Onboarding Guide{% endblock %}
+{% block content %}
+
+<header class="form-header">
+  <h1>Admin Onboarding Guide</h1>
+  <p class="subheading">Founder-Grade Form Testing Checklist for PrettyCHS</p>
+</header>
+
+<div class="form-container" style="margin-top: 20px;">
+  <ul class="checklist">
+    <li>✅ Vendor Registration: dropdowns populate from DB, “Other” triggers input box</li>
+    <li>✅ Client Registration: Client ID and Temp Batch ID visible and aligned</li>
+    <li>✅ Work Order Form: service selection, billing logic, and TOS checkbox tested</li>
+    <li>✅ Payments Table: pagination works, filters persist, 25 rows per page</li>
+    <li>✅ COI Tracker: flags expired/missing, reminder button wired</li>
+    <li>✅ Compliance PDFs: show COI status, service types, registration history</li>
+    <li>✅ Work Order Export: CSV/PDF respect filters and generate scoped results</li>
+    <li>✅ All dropdowns dynamic (no hardcoded “All Services” or “Other”)</li>
+    <li>✅ All exports audit-ready and styled</li>
+    <li>✅ All form labels horizontally aligned</li>
+  </ul>
+</div>
+
+{% endblock %}

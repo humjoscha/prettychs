@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}Client Registration | PrettyCHS{% endblock %}
+
+{% block content %}
+  <!-- 🔹 Page Header -->
+  <header class="form-header">
+    <img src="{{ url_for('static', filename='prettychs_logo.png') }}" alt="PrettyCHS Logo" class="logo">
+    <h1>Client Registration</h1>
+    <p class="subheading">Join PrettyCHS and unlock streamlined service management</p>
+  </header>
+
+  <!-- 🔹 Centered Client ID Display -->
+  <div class="mb-4 d-flex justify-content-center">
+    <div style="width: 100%; max-width: 280px; text-align: center;">
+      <label for="client_id" class="form-label fw-bold mb-2">Client ID</label>
+      <input type="text" class="form-control text-center" id="client_id" name="client_id"
+             value="Auto-generated after submission" readonly />
+    </div>
+  </div>
+
+  <!-- 🔹 Registration Form -->
+  <div class="form-container">
+    <form method="POST" id="client-form">
+      <input type="text" name="client_id" value="Auto-generated after submission" readonly hidden />
+      <input type="text" name="company_name" placeholder="Company Name" required />
+      <input type="text" name="client_identifier" placeholder="EIN / SSN / ITIN (for client verification)" required />
+      <input type="text" name="full_name" placeholder="Company Representative" required />
+      <input type="email" name="email" placeholder="Email" required />
+      <input type="tel" name="phone" placeholder="Phone Number" required />
+      <input type="text" name="client_address" placeholder="Client Address" required />
+
+      <select name="state" class="form-select" required>
+        <option value="">-- Select State --</option>
+        {% for s in states %}
+          <option value="{{ s.state_code }}">{{ s.state_name }}</option>
+        {% endfor %}
+      </select>
+
+      <input type="text" name="county" placeholder="County/City" required />
+      <input type="text" name="zip_code" placeholder="Zip Code" required />
+
+      <select name="client_type" class="form-select" required>
+        <option value="">-- Client Type --</option>
+        <option value="Residential">Residential</option>
+        <option value="Commercial">Commercial</option>
+        <option value="Government">Government</option>
+      </select>
+
+      <select name="preferred_service" class="form-select" required>
+        <option value="">-- Preferred Service --</option>
+        {% for s in services %}
+          <option value="{{ s.id }}">{{ s.service_name }}</option>
+        {% endfor %}
+      </select>
+
+      <!-- 🔹 Service Type Dropdown -->
+      <select id="service_type_dropdown" name="service_type" class="form-select" required>
+        <option value="">-- Select Service Type --</option>
+        {% for s in services %}
+          {% if s.service_name != 'Other' and s.service_name != 'All Services' %}
+            <option value="{{ s.id }}">{{ s.service_name }}</option>
+          {% endif %}
+        {% endfor %}
+        <option value="all">All Services</option>
+        <option value="other">Other</option>
+      </select>
+
+      <!-- 🔹 Conditional Other Service Input -->
+      <div id="other-service-container" class="mb-3" style="display: none; text-align: center;">
+        <label for="other_service_input" class="form-label fw-bold mb-2">Enter Other service types:</label>
+        <input type="text" class="form-control text-center mx-auto" id="other_service_input" name="other_service_input"
+               style="max-width: 320px;" />
+      </div>
+
+      <div class="terms text-center mt-3">
+        <label>
+          <input type="checkbox" name="agree_terms" required />
+          I agree to the <a href="/terms-of-service" target="_blank">Terms of Service</a>
+        </label>
+      </div>
+
+      <button type="submit">Register</button>
+    </form>
+  </div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const dropdown = document.getElementById('service_type_dropdown');
+    const otherContainer = document.getElementById('other-service-container');
+
+    dropdown.addEventListener('change', function () {
+      otherContainer.style.display = dropdown.value === 'other' ? 'block' : 'none';
+    });
+  });
+</script>
+{% endblock %}

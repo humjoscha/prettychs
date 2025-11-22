@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}COI Renewal Dashboard{% endblock %}
+{% block content %}
+
+<h2 class="center-heading heading-coi">COI Renewal Dashboard</h2>
+
+<div class="text-end mb-3">
+  <a href="/coi_renewal_export" class="btn btn-outline-success">Download CSV</a>
+</div>
+
+<table class="table table-bordered table-hover vendor-table">
+  <thead class="table-light">
+    <tr>
+      <th>Company</th>
+      <th>Contact</th>
+      <th>Email</th>
+      <th>Phone</th>
+      <th>Batch</th>
+      <th>COI Expiration</th>
+      <th>Status</th>
+      <th>Last Reminded</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for v in vendors %}
+    <tr>
+      <td>{{ v.company_name }}</td>
+      <td>{{ v.contact_name or '—' }}</td>
+      <td>{{ v.email or '—' }}</td>
+      <td>{{ v.phone or '—' }}</td>
+      <td>{{ v.batch_id }}</td>
+      <td>{{ v.coi_expiration.strftime('%Y-%m-%d') }}</td>
+      <td>
+        {% if v.coi_expiration < today %}
+          <span class="badge bg-danger">Expired</span>
+        {% else %}
+          <span class="badge bg-warning text-dark">Expiring Soon</span>
+        {% endif %}
+      </td>
+      <td>
+        {% if v.last_reminded %}
+          <span class="text-muted">{{ v.last_reminded }}</span>
+        {% else %}
+          <span class="text-muted">—</span>
+        {% endif %}
+      </td>
+      <td>
+        <button class="btn btn-outline-primary btn-sm" onclick="sendReminder({{ v.id }})">
+          Send Reminder
+        </button>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<script>
+  function sendReminder(vendorId) {
+    fetch('/send_coi_reminder', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ vendor_id: vendorId })
+    })
+    .then(res => res.json())
+    .then(data => {
+      alert(data.message);
+      location.reload();
+    });
+  }
+</script>
+
+{% endblock %}

@@ -1,0 +1,19 @@
+<h1>Department SLA Tracking</h1>
+<p>SLA Target: {{ sla_days }} days</p>
+<table>
+  <thead>
+    <tr><th>Department</th><th>Order ID</th><th>Start</th><th>Completed</th><th>Turnaround</th><th>Status</th></tr>
+  </thead>
+  <tbody>
+    {% for r in results %}
+    <tr>
+      <td>{{ r.department }}</td>
+      <td>{{ r.work_order_id }}</td>
+      <td>{{ r.work_order_date.strftime('%Y-%m-%d') }}</td>
+      <td>{{ r.completion_date.strftime('%Y-%m-%d') }}</td>
+      <td>{{ r.turnaround }}</td>
+      <td>{{ r.sla_status }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>

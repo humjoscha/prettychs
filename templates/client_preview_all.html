@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Client Preview Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f0f0;
+      padding: 20px;
+      text-align: center;
+    }
+    h1.dashboard-heading {
+      margin-bottom: 10px;
+      font-size: 28px;
+      color: #333;
+    }
+    .filter-form {
+      display: inline-block;
+      margin: 20px auto;
+      text-align: left;
+      background: #fff;
+      padding: 15px 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    }
+    .filter-form label {
+      margin-right: 10px;
+      font-weight: bold;
+    }
+    .filter-form select {
+      margin-right: 20px;
+      padding: 4px 8px;
+    }
+    .client-card {
+      background: #fff;
+      border-radius: 8px;
+      padding: 20px;
+      margin: 20px auto;
+      max-width: 600px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+      text-align: left;
+    }
+    .client-card h3 {
+      margin-top: 0;
+      color: #333;
+    }
+    .field {
+      margin: 6px 0;
+    }
+    .label {
+      font-weight: bold;
+      display: inline-block;
+      width: 180px;
+      color: #555;
+    }
+    .value {
+      color: #222;
+    }
+    .export-btn {
+      padding: 6px 12px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 4px;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 10px;
+    }
+    .pagination {
+      margin-top: 30px;
+      font-weight: bold;
+    }
+    .pagination a {
+      margin-right: 10px;
+      text-decoration: none;
+      color: #007bff;
+    }
+    .no-results {
+      margin-top: 30px;
+      font-size: 16px;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <div class="header-icon">
+    <img src="/static/icons/dashboard.png" alt="Dashboard Icon" class="icon">
+  </div>
+  <h1 class="dashboard-heading">Client Preview Dashboard</h1>
+
+  <!-- CSV Export Button -->
+  <div class="footer-link">
+    <a href="{{ url_for('export_clients_csv', checklist=request.args.get('checklist'), state=request.args.get('state')) }}">
+      Download Full Client List (CSV)
+    </a>
+  </div>
+
+  <!-- Filter Form -->
+  <form method="get" class="filter-form">
+    <label for="checklist">Client Type:</label>
+    <select name="checklist" id="checklist">
+      <option value="">All</option>
+      <option value="Residential" {% if request.args.get('checklist') == 'Residential' %}selected{% endif %}>Residential</option>
+      <option value="Commercial" {% if request.args.get('checklist') == 'Commercial' %}selected{% endif %}>Commercial</option>
+      <option value="Government" {% if request.args.get('checklist') == 'Government' %}selected{% endif %}>Government</option>
+    </select>
+
+    <label for="state">State:</label>
+    <select name="state" id="state">
+      <option value="">All</option>
+      {% for s in states %}
+        <option value="{{ s.state_code }}" {% if request.args.get('state') == s.state_code %}selected{% endif %}>
+          {{ s.state_name }}
+        </option>
+      {% endfor %}
+    </select>
+
+    <button type="submit" class="export-btn">Filter</button>
+  </form>
+
+  <!-- Client Cards -->
+  {% if clients %}
+    {% for client in clients %}
+      <div class="client-card">
+        <h3>{{ client.full_name or 'Unnamed Client' }}</h3>
+        <div class="field"><span class="label">Client ID:</span><span class="value">{{ client.id or '—' }}</span></div>
+        <div class="field"><span class="label">Email:</span><span class="value">{{ client.email or '—' }}</span></div>
+        <div class="field"><span class="label">Phone:</span><span class="value">{{ client.phone or '—' }}</span></div>
+        <div class="field"><span class="label">Location:</span>
+          <span class="value">{{ client.state_code }}, {{ client.county }} {{ client.zip_code }}</span>
+        </div>
+        <div class="field"><span class="label">Client Type:</span><span class="value">{{ client.client_type or '—' }}</span></div>
+        <div class="field"><span class="label">Preferred Service:</span><span class="value">{{ client.preferred_service or '—' }}</span></div>
+      </div>
+    {% endfor %}
+  {% elif request.args.get('checklist') or request.args.get('state') %}
+    <div class="no-results">
+      <p>No clients found for the selected filter.</p>
+    </div>
+  {% endif %}
+
+  <!-- Pagination -->
+  <div class="pagination">
+    {% if pagination.has_prev %}
+      <a href="?page={{ pagination.prev_num }}&checklist={{ request.args.get('checklist') }}&state={{ request.args.get('state') }}">Previous</a>
+    {% endif %}
+    Page {{ pagination.page }} of {{ pagination.pages }}
+    {% if pagination.has_next %}
+      <a href="?page={{ pagination.next_num }}&checklist={{ request.args.get('checklist') }}&state={{ request.args.get('state') }}">Next</a>
+    {% endif %}
+  </div>
+</body>
+</html>
