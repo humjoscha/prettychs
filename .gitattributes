@@ -1,0 +1,18 @@
+# Auto-detect text files and normalize line endings to LF
+* text=auto
+
+# Force Python files to use LF
+*.py text eol=lf
+
+# Force PHP files to use LF
+*.php text eol=lf
+
+# Force config files to use LF
+*.conf text eol=lf
+*.ini text eol=lf
+
+# Keep binary files untouched
+*.png binary
+*.jpg binary
+*.pdf binary
+*.pem binary
